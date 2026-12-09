@@ -121,7 +121,7 @@
     () => `<div class="word">best day<br>ever<small>♡ ♡ ♡</small></div>`,
     () => `<svg viewBox="0 0 120 110"><path d="M60 100C20 72 6 52 6 32 6 16 18 6 32 6c12 0 22 8 28 18 6-10 16-18 28-18 14 0 26 10 26 26 0 20-14 40-54 68z" fill="#F6B7C9"/><path d="M30 26c-6 3-9 9-9 15" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".8"/></svg>`,
   ];
-  const INTERLUDES = [['happy birthday', 'to the birthday girl'], ['make a wish', 'and keep scrolling'], ['the best is yet to come', '✦'], ['happy birthday', '♡']];
+  const INTERLUDES = [['happy birthday', 'to the birthday girl, aafi'], ['make a wish', 'and keep scrolling'], ['the best is yet to come', '✦'], ['happy birthday', '♡']];
   let deco = 0, inter = 0;
   const rows = [];
   const videos = [];

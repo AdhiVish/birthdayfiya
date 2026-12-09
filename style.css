@@ -23,7 +23,8 @@ body{
     radial-gradient(900px 700px at 100% 30%, #FFF3E6 0%, transparent 60%),
     var(--white);
 }
-body.locked{overflow:hidden;height:100svh}
+body.locked{overflow:hidden;height:100svh;touch-action:none}
+*{-webkit-tap-highlight-color:transparent}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60}
 
@@ -57,8 +58,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   text-shadow:0 2px 0 #fff, 0 12px 40px rgba(238,143,173,.35)}
 .title .w1{display:block;font-size:clamp(5rem,17vw,13rem)}
 .title .w2{display:block;font-size:clamp(5.2rem,19vw,15rem);margin-top:-.08em;padding-left:.4em}
+.title .w3{display:block;font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(2rem,6vw,4.2rem);letter-spacing:.32em;color:var(--ink);margin-top:.35em;text-shadow:none;padding-left:.32em}
 .title .ch{display:inline-block;opacity:0;transform:translateY(.5em) rotate(8deg) scale(.6);filter:blur(8px)}
-body.revealed .title .ch{animation:chIn 1.1s var(--spring) forwards;animation-delay:calc(var(--i) * 70ms + .35s)}
+body.revealed .title .w3{display:block;font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(2rem,6vw,4.2rem);letter-spacing:.32em;color:var(--ink);margin-top:.35em;text-shadow:none;padding-left:.32em}
+.title .ch{animation:chIn 1.1s var(--spring) forwards;animation-delay:calc(var(--i) * 70ms + .35s)}
 @keyframes chIn{to{opacity:1;transform:none;filter:none}}
 .hero-inner .kicker,.hero-inner .sub,.scroll-cue{opacity:0;transform:translateY(20px);transition:opacity 1.2s var(--ease),transform 1.2s var(--ease)}
 body.revealed .hero-inner .kicker{opacity:1;transform:none;transition-delay:.2s}
@@ -102,7 +105,7 @@ body.revealed .balloon{opacity:1}
 .row.left .card{--from:-75vw;--rin:-14deg;margin-left:1vw}
 .row.right .card{--from:75vw;--rin:14deg;margin-right:1vw}
 .row.in .card{transform:translateX(0) rotate(var(--tilt)) scale(1);opacity:1}
-.card:hover{transform:translateX(0) rotate(0) scale(1.025)!important;transition-duration:.6s}
+@media (hover:hover){.card:hover{transform:translateX(0) rotate(0) scale(1.025)!important;transition-duration:.6s}}
 .card .frame{position:relative;overflow:hidden;border-radius:3px;background:linear-gradient(135deg,var(--blush),var(--cream-2))}
 .card img,.card video{display:block;width:100%;height:auto;max-height:78vh;object-fit:cover}
 .card .frame::after{content:"";position:absolute;inset:0;pointer-events:none;
@@ -164,6 +167,11 @@ body.revealed .balloon{opacity:1}
 .final-title .heart{display:inline-block;-webkit-text-fill-color:var(--rose);animation:beat 1.2s ease-in-out infinite}
 @keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.25)}30%{transform:scale(1)}45%{transform:scale(1.15)}}
 .final-sub{font-family:var(--serif);font-style:italic;font-size:1.5rem;color:var(--ink)}
+.teaser{margin:42px auto 0;max-width:520px;padding:26px 28px;border-radius:18px;background:rgba(255,255,255,.7);border:1.5px dashed var(--pink-2);box-shadow:0 20px 40px -20px rgba(217,100,138,.35);transform:rotate(-1.5deg)}
+.teaser-k{font-family:var(--script);font-size:2.4rem;color:var(--rose);line-height:1}
+.teaser p{font-family:var(--serif);font-size:clamp(1.2rem,3.4vw,1.5rem);line-height:1.5;color:var(--ink);margin-top:6px}
+.teaser p span{color:var(--rose)}
+.after-wish.show{max-height:900px}
 .again{margin-top:28px;padding:12px 26px;border-radius:40px;border:1.5px solid var(--pink-2);color:var(--rose);font-weight:600;letter-spacing:.08em;transition:.3s;background:rgba(255,255,255,.6)}
 .again:hover{background:var(--rose);color:#fff;border-color:var(--rose)}
 
@@ -180,9 +188,25 @@ body.revealed .balloon{opacity:1}
   #board{padding:20px 0 80px}
   #board::before{left:auto;right:9vw;opacity:.45}
   .row{min-height:auto;margin:7vh 0}
-  .card{width:80vw;padding:9px 9px 12px}
-  .row.left .card{margin-left:5vw;--from:-110vw}
-  .row.right .card{margin-right:5vw;--from:110vw}
+  .card{width:84vw;padding:8px 8px 12px}
+  .row.left .card{margin-left:4vw;--from:-115vw;--rin:-18deg}
+  .row.right .card{margin-right:4vw;--from:115vw;--rin:18deg}
+  .card .live{right:16px;top:16px}
+  #hero{padding:60px 16px 120px}
+  .title .w2{padding-left:.15em}
+  .sub{font-size:1.1rem;padding:0 6px}
+  .sub br{display:none}
+  .title .w1{font-size:23vw}
+  .title .w2{font-size:25vw}
+  .title .w3{font-size:9vw}
+  .gift-svg{width:62vw}
+  .balloon{opacity:.75!important}
+  .final-title{font-size:19vw;line-height:1.1}
+  .marquee{margin:0 0 20px}
+  .interlude{padding:8vh 16px 4vh}
+  #finale{padding:10vh 18px 14vh}
+  .teaser{padding:20px 18px}
+  #lightbox img,#lightbox video{max-width:96vw;padding:6px}
   .card img,.card video{max-height:72svh}
   .deco{display:none}
   .row.deco-mobile{display:block;min-height:auto;margin:2vh 0}
