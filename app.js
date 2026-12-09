@@ -264,9 +264,10 @@
 
   const inkIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('go'); inkIO.unobserve(e.target); } }), { threshold: .6 });
   document.querySelectorAll('.write-on-view').forEach(el => inkIO.observe(el));
+  videos.forEach(v => loadIO.observe(v)); // begin downloading the first clips while the gift is showing
   function prime() {
     rows.forEach(r => revealIO.observe(r));
-    videos.forEach(v => { loadIO.observe(v); vidIO.observe(v); });
+    videos.forEach(v => vidIO.observe(v));
   }
   if (reduce) { /* still reveal, just without the big motion (handled in css) */ }
 
