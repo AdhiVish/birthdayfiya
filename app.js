@@ -109,20 +109,37 @@
 
   /* ---------------- memory board ---------------- */
   const board = $('#board');
-  const DECOS = [
-    () => `<div class="word">happy<br>birthday<small>✦ ✦ ✦</small></div>`,
-    () => `<svg viewBox="0 0 120 150"><g><path d="M60 8c26 0 40 20 40 42 0 28-22 46-40 50-18-4-40-22-40-50C20 28 34 8 60 8z" fill="#F6B7C9"/><path d="M44 26c-6 6-9 14-9 22" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".8"/><path d="M56 100h8l-4 8z" fill="#EE8FAD"/><path d="M60 108c-6 12 6 18 0 30" stroke="#C99" stroke-width="1.5" fill="none"/></g></svg>`,
-    () => `<div class="badge"><span>birthday<br>girl ♡</span></div>`,
-    () => `<div class="word">make a<br>wish<small>— and make it big —</small></div>`,
-    () => `<svg viewBox="0 0 120 120"><g fill="#EE8FAD"><path d="M60 6l10 34 34 10-34 10-10 34-10-34-34-10 34-10z"/></g><g fill="#F9CFDA"><path d="M100 78l4 12 12 4-12 4-4 12-4-12-12-4 12-4z"/><path d="M18 76l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/></g></svg>`,
-    () => `<div class="word">cheers<br>to you<small>✦</small></div>`,
-    () => `<svg viewBox="0 0 140 130"><path d="M20 70h100v48a6 6 0 0 1-6 6H26a6 6 0 0 1-6-6z" fill="#FBE3EA"/><path d="M20 70h100v12c-10 8-16-4-25 2s-16-6-25 1-16-6-25 1-15-6-25 0z" fill="#fff"/><path d="M34 44h72v28H34z" fill="#F6B7C9"/><path d="M34 44h72v8c-8 7-12-3-18 1s-12-4-18 1-12-4-18 1-12-4-18-1z" fill="#fff"/><rect x="67" y="22" width="6" height="22" rx="2" fill="#FFF6EC" stroke="#F3B2C4"/><path d="M70 6c5 7 4 11 0 13-4-2-5-6 0-13z" fill="#FFC86B"/></svg>`,
-    () => `<div class="badge"><span>hip hip<br>hooray!</span></div>`,
-    () => `<div class="word">best day<br>ever<small>♡ ♡ ♡</small></div>`,
-    () => `<svg viewBox="0 0 120 110"><path d="M60 100C20 72 6 52 6 32 6 16 18 6 32 6c12 0 22 8 28 18 6-10 16-18 28-18 14 0 26 10 26 26 0 20-14 40-54 68z" fill="#F6B7C9"/><path d="M30 26c-6 3-9 9-9 15" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".8"/></svg>`,
-  ];
-  const INTERLUDES = [['happy birthday', 'to the birthday girl, aafi'], ['make a wish', 'and keep scrolling'], ['the best is yet to come', '✦'], ['happy birthday', '♡']];
-  let deco = 0, inter = 0;
+  /* shapes: no words, so nothing repeats as text */
+  const SH = {
+    heart: `<svg viewBox="0 0 120 110"><path d="M60 100C20 72 6 52 6 32 6 16 18 6 32 6c12 0 22 8 28 18 6-10 16-18 28-18 14 0 26 10 26 26 0 20-14 40-54 68z" fill="#F6B7C9"/><path d="M30 26c-6 3-9 9-9 15" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".8"/></svg>`,
+    bow: `<svg viewBox="0 0 160 120"><path d="M80 52C60 20 18 8 12 30c-6 22 30 40 68 30z" fill="#F6B7C9"/><path d="M80 52c20-32 62-44 68-22 6 22-30 40-68 30z" fill="#F6B7C9"/><path d="M80 54C64 34 36 26 30 36" stroke="#EE8FAD" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M80 54c16-20 44-28 50-18" stroke="#EE8FAD" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M74 58 54 112l16-6 8 12 6-56z" fill="#EE8FAD"/><path d="M86 58l20 54-16-6-8 12-6-56z" fill="#F29BB5"/><ellipse cx="80" cy="56" rx="12" ry="11" fill="#E8789A"/></svg>`,
+    sparkles: `<svg viewBox="0 0 120 120"><g fill="#EE8FAD"><path d="M60 6l10 34 34 10-34 10-10 34-10-34-34-10 34-10z"/></g><g fill="#F9CFDA"><path d="M100 78l4 12 12 4-12 4-4 12-4-12-12-4 12-4z"/><path d="M18 76l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/></g></svg>`,
+    balloons: `<svg viewBox="0 0 160 170"><path d="M50 84c-4 30 20 40 30 80M110 80c4 34-24 44-30 84M80 70v94" stroke="#D7AAB7" stroke-width="1.4" fill="none"/><ellipse cx="50" cy="52" rx="30" ry="36" fill="#F6B7C9"/><ellipse cx="110" cy="48" rx="30" ry="36" fill="#FFF1DE" stroke="#F3D3C0"/><ellipse cx="80" cy="40" rx="30" ry="36" fill="#EE8FAD"/><path d="M68 20c-6 4-9 10-9 17" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".75"/><path d="M38 34c-5 4-8 9-8 15" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none" opacity=".7"/></svg>`,
+    cake: `<svg viewBox="0 0 140 130"><path d="M20 70h100v48a6 6 0 0 1-6 6H26a6 6 0 0 1-6-6z" fill="#FBE3EA"/><path d="M20 70h100v12c-10 8-16-4-25 2s-16-6-25 1-16-6-25 1-15-6-25 0z" fill="#fff"/><path d="M34 44h72v28H34z" fill="#F6B7C9"/><path d="M34 44h72v8c-8 7-12-3-18 1s-12-4-18 1-12-4-18 1-12-4-18-1z" fill="#fff"/><rect x="67" y="22" width="6" height="22" rx="2" fill="#FFF6EC" stroke="#F3B2C4"/><path d="M70 6c5 7 4 11 0 13-4-2-5-6 0-13z" fill="#FFC86B"/></svg>`,
+    flower: `<svg viewBox="0 0 120 120"><g transform="translate(60 60)" fill="#F9CFDA" stroke="#F1A9BE" stroke-width="1.5"><ellipse rx="16" ry="30" cy="-28"/><ellipse rx="16" ry="30" cy="-28" transform="rotate(72)"/><ellipse rx="16" ry="30" cy="-28" transform="rotate(144)"/><ellipse rx="16" ry="30" cy="-28" transform="rotate(216)"/><ellipse rx="16" ry="30" cy="-28" transform="rotate(288)"/></g><circle cx="60" cy="60" r="14" fill="#FFE1A8"/><circle cx="60" cy="60" r="14" fill="none" stroke="#F3C27A" stroke-dasharray="2 4" stroke-width="3"/></svg>`,
+    gift: `<svg viewBox="0 0 140 140"><rect x="22" y="58" width="96" height="70" rx="6" fill="#FBE3EA"/><rect x="16" y="44" width="108" height="22" rx="5" fill="#F6B7C9"/><rect x="62" y="44" width="16" height="84" fill="#FFFDF8"/><path d="M70 44c-16-26-40-20-30-4 4 6 18 6 30 4zM70 44c16-26 40-20 30-4-4 6-18 6-30 4z" fill="#EE8FAD"/><circle cx="70" cy="43" r="6" fill="#E8789A"/></svg>`,
+    cupcake: `<svg viewBox="0 0 120 140"><path d="M28 74h64l-10 56H38z" fill="#F6B7C9"/><path d="M40 74l4 56M60 74v56M80 74l-4 56" stroke="#EE8FAD" stroke-width="2"/><path d="M22 76c-6-22 14-28 18-26 0-18 22-26 32-14 12-10 34 0 26 18 12 4 10 22 0 22z" fill="#FFFDF8" stroke="#F3D3C0" stroke-width="2"/><circle cx="60" cy="26" r="9" fill="#E8789A"/><path d="M60 17c2-8 8-10 12-10" stroke="#9BBF8A" stroke-width="2.5" fill="none"/><g fill="#F29BB5"><rect x="38" y="58" width="7" height="3" rx="1.5" transform="rotate(30 41 59)"/><rect x="66" y="50" width="7" height="3" rx="1.5" transform="rotate(-20 69 51)"/><rect x="80" y="64" width="7" height="3" rx="1.5" transform="rotate(50 83 65)"/></g></svg>`,
+    crown: `<svg viewBox="0 0 140 110"><path d="M16 36l28 26 26-44 26 44 28-26-10 60H26z" fill="#FFE1A8" stroke="#F3C27A" stroke-width="3" stroke-linejoin="round"/><rect x="24" y="90" width="92" height="12" rx="4" fill="#F6B7C9"/><g fill="#EE8FAD"><circle cx="16" cy="34" r="6"/><circle cx="70" cy="16" r="7"/><circle cx="124" cy="34" r="6"/></g><circle cx="70" cy="70" r="7" fill="#fff"/></svg>`,
+    butterfly: `<svg viewBox="0 0 140 120"><g class="wing-l"><path d="M68 56C44 10 6 14 12 42c4 18 30 22 56 14z" fill="#F6B7C9"/><path d="M68 62c-30 0-46 22-34 38 10 12 30-6 34-38z" fill="#F9CFDA"/></g><g><path d="M72 56c24-46 62-42 56-14-4 18-30 22-56 14z" fill="#F6B7C9"/><path d="M72 62c30 0 46 22 34 38-10 12-30-6-34-38z" fill="#F9CFDA"/></g><ellipse cx="70" cy="62" rx="4" ry="22" fill="#B5687F"/><path d="M68 42c-6-12-14-16-18-16M72 42c6-12 14-16 18-16" stroke="#B5687F" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="34" cy="38" r="6" fill="#fff" opacity=".7"/><circle cx="106" cy="38" r="6" fill="#fff" opacity=".7"/></svg>`,
+    hearts: `<svg viewBox="0 0 160 140"><g transform="translate(10 30) scale(.8)"><path d="M60 100C20 72 6 52 6 32 6 16 18 6 32 6c12 0 22 8 28 18 6-10 16-18 28-18 14 0 26 10 26 26 0 20-14 40-54 68z" fill="#F6B7C9"/></g><g transform="translate(92 6) scale(.45) rotate(14)"><path d="M60 100C20 72 6 52 6 32 6 16 18 6 32 6c12 0 22 8 28 18 6-10 16-18 28-18 14 0 26 10 26 26 0 20-14 40-54 68z" fill="#EE8FAD"/></g><g transform="translate(108 84) scale(.32) rotate(-16)"><path d="M60 100C20 72 6 52 6 32 6 16 18 6 32 6c12 0 22 8 28 18 6-10 16-18 28-18 14 0 26 10 26 26 0 20-14 40-54 68z" fill="#FDE7EE" stroke="#F1A9BE" stroke-width="5"/></g></svg>`,
+    ribbonheart: `<svg viewBox="0 0 140 130"><path d="M70 118C26 86 10 62 10 38 10 20 24 8 40 8c13 0 24 8 30 20 6-12 17-20 30-20 16 0 30 12 30 30 0 24-16 48-60 80z" fill="none" stroke="#EE8FAD" stroke-width="5" stroke-dasharray="1 10" stroke-linecap="round"/><path d="M70 30c-10-16-26-14-24-4 2 8 14 8 24 4zM70 30c10-16 26-14 24-4-2 8-14 8-24 4z" fill="#F6B7C9"/><path d="M66 32l-8 20 8-4 4 6 0-22zM74 32l8 20-8-4-4 6 0-22z" fill="#EE8FAD"/><circle cx="70" cy="30" r="5" fill="#E8789A"/></svg>`,
+  };
+  const SHAPES = Object.keys(SH);
+  /* each word appears once only */
+  const WORDS = {
+    wish: `<div class="word">make a<br>wish<small>— and make it big —</small></div>`,
+    girl: `<div class="badge"><span>birthday<br>girl ♡</span></div>`,
+    best: `<div class="word">best day<br>ever<small>♡ ♡ ♡</small></div>`,
+    hooray: `<div class="badge"><span>hip hip<br>hooray!</span></div>`,
+    cheers: `<div class="word">cheers<br>to you<small>✦</small></div>`,
+  };
+  const DESK_WORDS = { 2: 'wish', 8: 'girl', 14: 'best', 20: 'hooray', 25: 'cheers' };
+  const MOB_WORDS = { 1: 'girl', 4: 'wish', 7: 'best' };
+  let shapeI = 0;
+  const nextShape = () => SH[SHAPES[shapeI++ % SHAPES.length]];
+  const INTERLUDES = [['let the celebrations begin', '✦'], ['you deserve the whole world', '♡']];
+  let inter = 0, mob = 0;
+  const STICK = ['bow', 'heart', 'sparkles', 'flower', 'butterfly'];
   const rows = [];
   const videos = [];
 
@@ -135,12 +152,16 @@
     const inner = m.t === 'v'
       ? `<video muted loop playsinline webkit-playsinline preload="none" poster="${m.poster}" data-src="${m.src}" style="aspect-ratio:${ratio}"></video><span class="live">live</span>`
       : `<img src="${m.src}" alt="" loading="lazy" decoding="async" width="${m.w}" height="${m.h}" style="aspect-ratio:${ratio}">`;
-    const pin = Math.random() < .5 ? `<i class="pin" style="top:-6px;${side === 'left' ? 'right' : 'left'}:14px"></i>` : '';
+    // a little sticker on the card corner (bow, heart, sparkle, flower, butterfly)
+    const st = STICK[i % STICK.length];
+    const corner = i % 2 === 0 ? `bottom:-18px;${side === 'left' ? 'right' : 'left'}:-16px` : `top:-20px;${side === 'left' ? 'right' : 'left'}:-14px`;
+    const sticker = `<i class="sticker" style="${corner};--sr:${rnd(-18, 18)}deg">${SH[st]}</i>`;
+    const decoHTML = DESK_WORDS[i] ? WORDS[DESK_WORDS[i]] : nextShape();
     row.innerHTML = `<i class="dot"></i>
       <figure class="card ${m.t === 'v' ? 'vid' : ''}" style="--tilt:${tilt}deg" data-i="${i}">
-        <span class="tape" style="--tr:${rnd(-6, 6)}deg"></span>${pin}<div class="frame">${inner}</div>
+        <span class="tape" style="--tr:${rnd(-6, 6)}deg"></span>${sticker}<div class="frame">${inner}</div>
       </figure>
-      <div class="deco" style="--dr:${rnd(-8, 8)}deg">${DECOS[deco++ % DECOS.length]()}</div>`;
+      <div class="deco" style="--dr:${rnd(-8, 8)}deg">${decoHTML}</div>`;
     board.appendChild(row); rows.push(row);
     if (m.t === 'v') videos.push(row.querySelector('video'));
 
@@ -148,19 +169,33 @@
     if (i % 3 === 2 && i < MEDIA.length - 1) {
       const dm = document.createElement('div');
       dm.className = 'row deco-mobile';
-      dm.innerHTML = `<div class="deco" style="--dr:${rnd(-6, 6)}deg">${DECOS[(deco + 3) % DECOS.length]()}</div>`;
+      const html = MOB_WORDS[mob] ? WORDS[MOB_WORDS[mob]] : SH[SHAPES[(mob * 5 + 3) % SHAPES.length]];
+      mob++;
+      dm.innerHTML = `<div class="deco" style="--dr:${rnd(-6, 6)}deg">${html}</div>`;
       dm.style.display = 'none';
       dm.dataset.mobileOnly = '1';
       board.appendChild(dm); rows.push(dm);
     }
-    if ((i + 1) % 10 === 0 && i < MEDIA.length - 2) {
-      const [a, b] = INTERLUDES[inter++ % INTERLUDES.length];
+    if ((i + 1) % 10 === 0 && i < MEDIA.length - 2 && inter < INTERLUDES.length) {
+      const [a, b] = INTERLUDES[inter++];
       const il = document.createElement('div');
       il.className = 'interlude';
       il.innerHTML = `<p>${a}</p><span>${b}</span>`;
       board.appendChild(il); rows.push(il);
     }
   });
+
+  // tiny floating hearts, bows and sparkles drifting around the board
+  const FLO = ['heart', 'bow', 'sparkles', 'flower', 'heart', 'butterfly'];
+  const floatN = Math.round(MEDIA.length * 0.9);
+  for (let k = 0; k < floatN; k++) {
+    const f = document.createElement('i');
+    f.className = 'floaty';
+    const edge = k % 2 === 0 ? `left:${rnd(0, 7)}%` : `right:${rnd(0, 7)}%`;
+    f.style.cssText = `top:${(k + rnd(.1, .9)) / floatN * 100}%;${edge};--fs:${rnd(22, 42)}px;--fd:${rnd(5, 9)}s;--fdl:${-rnd(0, 6)}s;--fr:${rnd(-25, 25)}deg`;
+    f.innerHTML = SH[FLO[k % FLO.length]];
+    board.appendChild(f);
+  }
   const syncMobile = () => document.querySelectorAll('[data-mobile-only]').forEach(el => el.style.display = isPhone() ? 'block' : 'none');
   syncMobile(); addEventListener('resize', syncMobile);
 

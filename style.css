@@ -54,14 +54,13 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .hero-inner{position:relative;z-index:2}
 .kicker{font-family:var(--serif);font-style:italic;font-size:clamp(1rem,2.4vw,1.35rem);color:var(--ink-soft);letter-spacing:.08em}
 .kicker span{color:var(--pink-2);font-style:normal;margin:0 .5em;font-size:.8em}
-.title{font-family:var(--script);font-weight:400;line-height:.86;color:var(--rose);margin:.15em 0 .25em;
+.title{font-family:var(--script);font-weight:400;line-height:1.08;color:var(--rose);margin:.45em 0 .3em;
   text-shadow:0 2px 0 #fff, 0 12px 40px rgba(238,143,173,.35)}
 .title .w1{display:block;font-size:clamp(5rem,17vw,13rem)}
-.title .w2{display:block;font-size:clamp(5.2rem,19vw,15rem);margin-top:-.08em;padding-left:.4em}
-.title .w3{display:block;font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(2rem,6vw,4.2rem);letter-spacing:.32em;color:var(--ink);margin-top:.35em;text-shadow:none;padding-left:.32em}
+.title .w2{display:block;font-size:clamp(5.2rem,19vw,15rem);margin-top:-.28em;padding-left:.4em}
+.title .w3{display:block;font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(2rem,6vw,4.2rem);letter-spacing:.32em;color:var(--ink);margin-top:.1em;text-shadow:none;padding-left:.32em}
 .title .ch{display:inline-block;opacity:0;transform:translateY(.5em) rotate(8deg) scale(.6);filter:blur(8px)}
-body.revealed .title .w3{display:block;font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(2rem,6vw,4.2rem);letter-spacing:.32em;color:var(--ink);margin-top:.35em;text-shadow:none;padding-left:.32em}
-.title .ch{animation:chIn 1.1s var(--spring) forwards;animation-delay:calc(var(--i) * 70ms + .35s)}
+body.revealed .title .ch{animation:chIn 1.1s var(--spring) forwards;animation-delay:calc(var(--i) * 70ms + .35s)}
 @keyframes chIn{to{opacity:1;transform:none;filter:none}}
 .hero-inner .kicker,.hero-inner .sub,.scroll-cue{opacity:0;transform:translateY(20px);transition:opacity 1.2s var(--ease),transform 1.2s var(--ease)}
 body.revealed .hero-inner .kicker{opacity:1;transform:none;transition-delay:.2s}
@@ -148,6 +147,16 @@ body.revealed .balloon{opacity:1}
 .interlude span{display:block;margin-top:14px;font-family:var(--serif);font-style:italic;color:var(--ink-soft);font-size:1.15rem;letter-spacing:.1em}
 @keyframes sheen{to{background-position:-200% 0}}
 
+.sticker{position:absolute;width:62px;height:62px;z-index:3;transform:rotate(var(--sr));filter:drop-shadow(0 4px 6px rgba(160,80,110,.22));
+  opacity:0;scale:.3;transition:opacity .5s .9s,scale .7s var(--spring) .9s}
+.row.in .sticker{opacity:1;scale:1}
+.sticker svg{width:100%;height:100%;overflow:visible}
+.floaty{position:absolute;width:var(--fs);height:var(--fs);opacity:.55;pointer-events:none;z-index:0;animation:drift var(--fd) ease-in-out var(--fdl) infinite}
+.floaty svg{width:100%;height:100%;overflow:visible}
+@keyframes drift{0%,100%{transform:translateY(0) rotate(var(--fr))}50%{transform:translateY(-18px) rotate(calc(var(--fr) * -1))}}
+.row{z-index:1}
+.deco svg .wing-l{transform-origin:70px 60px}
+
 /* ---------- finale ---------- */
 #finale{position:relative;text-align:center;padding:14vh 20px 18vh;background:linear-gradient(var(--white),var(--blush) 60%,#FBD5E0)}
 .make-wish{font-family:var(--script);font-weight:400;font-size:clamp(4rem,12vw,8.5rem);color:var(--rose);line-height:1;margin:.1em 0}
@@ -213,6 +222,8 @@ body.revealed .balloon{opacity:1}
   .row.deco-mobile .deco{display:flex;position:relative;top:auto;left:auto;right:auto;width:100%;transform:scale(.6);margin:0 auto}
   .row.deco-mobile.in .deco{transform:scale(1) rotate(var(--dr))}
   .dot{display:none}
+  .sticker{width:46px;height:46px}
+  .floaty{opacity:.42}
   .tape{width:80px;height:24px}
   .marquee{padding:16px 0}
 }
