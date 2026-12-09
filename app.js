@@ -81,6 +81,7 @@
   function open() {
     if (opened) return; opened = true;
     gift.classList.add('open');
+    try { window.BdayMusic && BdayMusic.start(); document.body.classList.add('music-on'); } catch (e) {}
     const r = gift.getBoundingClientRect();
     setTimeout(() => { burst(r.left + r.width / 2, r.top + r.height * .35, 220, 1.1); }, 250);
     setTimeout(() => {
@@ -93,6 +94,8 @@
     }, 950);
   }
   gift.addEventListener('click', open);
+  const mb = $('#musicBtn');
+  mb.addEventListener('click', () => { const on = BdayMusic.toggle(); mb.classList.toggle('off', !on); mb.setAttribute('aria-label', on ? 'Pause music' : 'Play music'); });
 
   /* pearl garland swags across the top of the hero */
   (function pearls() {
@@ -250,16 +253,20 @@
     v.muted = true;
     const p = v.play(); if (p && p.catch) p.catch(() => {});
   };
+  // start downloading a video ~2 screens before it arrives, play only while on screen
+  const loadIO = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { const v = e.target; if (!v.src) { v.preload = 'auto'; v.src = v.dataset.src; v.load(); } loadIO.unobserve(v); }
+  }), { rootMargin: '1800px 0px 1800px 0px' });
   const vidIO = new IntersectionObserver(es => es.forEach(e => {
     const v = e.target;
     if (e.isIntersecting) play(v); else if (!v.paused) v.pause();
-  }), { rootMargin: '250px 0px 250px 0px' });
+  }), { rootMargin: '150px 0px 150px 0px' });
 
   const inkIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('go'); inkIO.unobserve(e.target); } }), { threshold: .6 });
   document.querySelectorAll('.write-on-view').forEach(el => inkIO.observe(el));
   function prime() {
     rows.forEach(r => revealIO.observe(r));
-    videos.forEach(v => vidIO.observe(v));
+    videos.forEach(v => { loadIO.observe(v); vidIO.observe(v); });
   }
   if (reduce) { /* still reveal, just without the big motion (handled in css) */ }
 
@@ -279,6 +286,8 @@
       ticking = false;
     });
   }, { passive: true });
+
+  addEventListener('touchend', () => videos.forEach(v => { if (v.src && v.paused) { const r = v.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) play(v); } }), { passive: true });
 
   /* ---------------- lightbox ---------------- */
   const lb = $('#lightbox'), lbi = $('.lb-inner');

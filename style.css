@@ -176,6 +176,23 @@ body.revealed .title .ink,.ink.go,.go .ink{animation:ink var(--dur,1.6s) cubic-b
 .final-title .ink{color:var(--rose)}
 @media (prefers-reduced-motion:reduce){.ink{-webkit-mask-image:none;mask-image:none}}
 
+/* ---------- music button ---------- */
+.music-btn{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:65;width:52px;height:52px;border-radius:50%;
+  display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,#F6B7C9,#E8789A);box-shadow:0 10px 24px -8px rgba(217,100,138,.6),inset 0 1px 0 rgba(255,255,255,.5);
+  opacity:0;transform:scale(.4);pointer-events:none;transition:opacity .6s 1.2s,transform .7s var(--spring) 1.2s}
+body.music-on .music-btn{opacity:1;transform:none;pointer-events:auto}
+.music-btn::before{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid rgba(238,143,173,.45);animation:ring 2.2s ease-out infinite}
+.music-btn.off::before{animation:none;opacity:0}
+.music-btn .bars{display:flex;gap:3px;align-items:flex-end;height:18px}
+.music-btn .bars i{width:3px;background:#fff;border-radius:2px;animation:eq 1s ease-in-out infinite}
+.music-btn .bars i:nth-child(1){animation-delay:-.2s}.music-btn .bars i:nth-child(2){animation-delay:-.5s}
+.music-btn .bars i:nth-child(3){animation-delay:-.8s}.music-btn .bars i:nth-child(4){animation-delay:-.35s}
+.music-btn .note{display:none;width:22px;height:22px}
+.music-btn.off .bars{display:none}.music-btn.off .note{display:block}
+.music-btn.off{background:linear-gradient(135deg,#FBD3DE,#F2A6BC)}
+@keyframes eq{0%,100%{height:4px}50%{height:18px}}
+@keyframes ring{from{transform:scale(.9);opacity:1}to{transform:scale(1.4);opacity:0}}
+
 /* ---------- girly details ---------- */
 .pearls{position:absolute;top:0;left:0;width:100%;height:120px;z-index:3;pointer-events:none;filter:drop-shadow(0 3px 3px rgba(190,120,140,.18))}
 .twinkles{position:absolute;inset:12% 6% 20%;pointer-events:none;z-index:3}
