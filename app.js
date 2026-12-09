@@ -2,6 +2,7 @@
   const $ = (s, r = document) => r.querySelector(s);
   const MEDIA = window.MEDIA || [];
   const PALETTE = ['#F6B7C9', '#EE8FAD', '#FDE7EE', '#FFF1DE', '#FFFFFF', '#F9CFDA', '#E9B9A0'];
+  const SH_BOW_RAW = '<path d="M80 52C60 20 18 8 12 30c-6 22 30 40 68 30z" fill="#F6B7C9"/><path d="M80 52c20-32 62-44 68-22 6 22-30 40-68 30z" fill="#F6B7C9"/><path d="M74 58 54 112l16-6 8 12 6-56z" fill="#EE8FAD"/><path d="M86 58l20 54-16-6-8 12-6-56z" fill="#F29BB5"/><ellipse cx="80" cy="56" rx="12" ry="11" fill="#E8789A"/>';
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const isPhone = () => innerWidth <= 760;
 
@@ -92,6 +93,46 @@
     }, 950);
   }
   gift.addEventListener('click', open);
+
+  /* pearl garland swags across the top of the hero */
+  (function pearls() {
+    const svg = $('#pearls'); if (!svg) return;
+    const draw = () => {
+      const w = innerWidth, swags = w < 760 ? 3 : 5, seg = w / swags, out = [];
+      svg.setAttribute('viewBox', `0 0 ${w} 120`);
+      for (let s = 0; s < swags; s++) {
+        const x0 = s * seg, x1 = x0 + seg, depth = w < 760 ? 46 : 70;
+        const n = Math.round(seg / 15);
+        for (let k = 0; k <= n; k++) {
+          const t = k / n, x = x0 + (x1 - x0) * t, y = 8 + 4 * depth * t * (1 - t);
+          const r = k % 6 === 3 ? 6.5 : 4.6;
+          out.push(`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="url(#pearl)"/>`);
+        }
+        out.push(`<g transform="translate(${x0} 6) scale(.32) translate(-80 -40)">${SH_BOW_RAW}</g>`);
+      }
+      out.push(`<g transform="translate(${w} 6) scale(.32) translate(-80 -40)">${SH_BOW_RAW}</g>`);
+      svg.innerHTML = `<defs><radialGradient id="pearl" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#FCEFF3"/><stop offset="1" stop-color="#E9C9D3"/></radialGradient></defs>` + out.join('');
+    };
+    draw(); addEventListener('resize', draw);
+  })();
+
+  /* twinkling sparkles around her name */
+  (function twinkles() {
+    const box = $('#twinkles'); if (!box) return;
+    const pos = [[12, 22], [86, 18], [8, 58], [92, 52], [20, 80], [78, 84], [50, 10], [30, 40], [70, 36]];
+    box.innerHTML = pos.map(([x, y], i) => `<i style="left:${x}%;top:${y}%;--tw:${(i * .37) % 2.4}s;--ts:${12 + (i * 7) % 14}px"><svg viewBox="0 0 20 20"><path d="M10 0l2.4 7.6L20 10l-7.6 2.4L10 20l-2.4-7.6L0 10l7.6-2.4z" fill="${i % 3 ? '#F29BB5' : '#E8C27A'}"/></svg></i>`).join('');
+  })();
+
+  /* little hearts + sparkles wherever she taps */
+  addEventListener('pointerdown', e => {
+    if (!opened || e.target.closest('#cake, #lightbox, .card')) return;
+    for (let i = 0; i < 9; i++) {
+      const a = rnd(0, Math.PI * 2), sp = rnd(2, 6);
+      parts.push({ x: e.clientX * DPR, y: e.clientY * DPR, vx: Math.cos(a) * sp * DPR, vy: (Math.sin(a) * sp - 3) * DPR,
+        w: rnd(9, 15) * DPR, h: rnd(4, 7) * DPR, r: rnd(-.4, .4), vr: rnd(-.1, .1), c: ['#F6B7C9', '#EE8FAD', '#FDE7EE', '#E8789A'][i % 4],
+        life: 1, decay: .018, shape: i % 3 === 0 ? 'dot' : 'heart' });
+    }
+  }, { passive: true });
   addEventListener('keydown', e => { if (!opened && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); open(); } });
 
   /* ---------------- marquee ---------------- */
@@ -125,6 +166,7 @@
     ribbonheart: `<svg viewBox="0 0 140 130"><path d="M70 118C26 86 10 62 10 38 10 20 24 8 40 8c13 0 24 8 30 20 6-12 17-20 30-20 16 0 30 12 30 30 0 24-16 48-60 80z" fill="none" stroke="#EE8FAD" stroke-width="5" stroke-dasharray="1 10" stroke-linecap="round"/><path d="M70 30c-10-16-26-14-24-4 2 8 14 8 24 4zM70 30c10-16 26-14 24-4-2 8-14 8-24 4z" fill="#F6B7C9"/><path d="M66 32l-8 20 8-4 4 6 0-22zM74 32l8 20-8-4-4 6 0-22z" fill="#EE8FAD"/><circle cx="70" cy="30" r="5" fill="#E8789A"/></svg>`,
   };
   const SHAPES = Object.keys(SH);
+  window.__bow = SH.bow;
   /* each word appears once only */
   const WORDS = {
     wish: `<div class="word">make a<br>wish<small>— and make it big —</small></div>`,
@@ -180,7 +222,7 @@
       const [a, b] = INTERLUDES[inter++];
       const il = document.createElement('div');
       il.className = 'interlude';
-      il.innerHTML = `<p>${a}</p><span>${b}</span>`;
+      il.innerHTML = `<i class="il-bow">${SH.bow}</i><p class="ink">${a}</p><span>${b}</span><i class="il-line"></i>`;
       board.appendChild(il); rows.push(il);
     }
   });
@@ -213,6 +255,8 @@
     if (e.isIntersecting) play(v); else if (!v.paused) v.pause();
   }), { rootMargin: '250px 0px 250px 0px' });
 
+  const inkIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('go'); inkIO.unobserve(e.target); } }), { threshold: .6 });
+  document.querySelectorAll('.write-on-view').forEach(el => inkIO.observe(el));
   function prime() {
     rows.forEach(r => revealIO.observe(r));
     videos.forEach(v => vidIO.observe(v));
@@ -269,7 +313,7 @@
       burst(innerWidth * .15, innerHeight * .6, 120, .9);
       burst(innerWidth * .85, innerHeight * .6, 120, .9);
       rain(160);
-      after.classList.add('show');
+      after.classList.add('show'); after.classList.add('go');
       setTimeout(() => after.scrollIntoView({ behavior: 'smooth', block: 'center' }), 500);
     }, 650);
   }

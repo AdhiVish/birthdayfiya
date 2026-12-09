@@ -43,12 +43,14 @@
 
 <!-- ============ HERO ============ -->
 <header id="hero">
+  <svg class="pearls" id="pearls" aria-hidden="true" preserveAspectRatio="none"></svg>
   <div class="balloons" aria-hidden="true"></div>
+  <div class="twinkles" id="twinkles" aria-hidden="true"></div>
   <div class="hero-inner">
     <p class="kicker"><span>✦</span> today is all about you <span>✦</span></p>
     <h1 class="title" aria-label="Happy Birthday Aafi">
-      <span class="w1" data-split>Happy</span>
-      <span class="w2" data-split>Birthday</span>
+      <span class="w1"><span class="ink" style="--del:.45s;--dur:1.35s">Happy</span></span>
+      <span class="w2"><span class="ink" style="--del:1.55s;--dur:1.7s">Birthday</span></span>
       <span class="w3" data-split>Aafi</span>
     </h1>
     <p class="sub">to the girl who turns ordinary days into favourite memories — <br>today, the whole world gets to celebrate <em>you</em>.</p>
@@ -58,7 +60,7 @@
 </header>
 
 <!-- ============ MARQUEE ============ -->
-<div class="marquee" aria-hidden="true"><div class="track" id="mq"></div></div>
+<div class="marquee" aria-hidden="true"><i class="mq-bow"></i><div class="track" id="mq"></div></div>
 
 <!-- ============ MEMORY BOARD ============ -->
 <main id="board" aria-label="Memories"></main>
@@ -66,7 +68,7 @@
 <!-- ============ FINALE ============ -->
 <section id="finale">
   <p class="kicker"><span>✦</span> one last thing <span>✦</span></p>
-  <h2 class="make-wish">make a wish</h2>
+  <h2 class="make-wish ink write-on-view" style="--dur:1.8s">make a wish</h2>
   <p class="wish-hint" id="wishHint">…then tap the candles to blow them out</p>
   <button id="cake" aria-label="Blow out the candles">
     <svg viewBox="0 0 260 240" aria-hidden="true">
@@ -84,7 +86,7 @@
     </svg>
   </button>
   <div class="after-wish" id="afterWish">
-    <h2 class="final-title">Happy Birthday,<br>Aafi <span class="heart">♡</span></h2>
+    <h2 class="final-title"><span class="ink" style="--del:.3s;--dur:1.9s">Happy Birthday,</span><br><span class="ink" style="--del:2s;--dur:1.2s">Aafi <span class="heart">♡</span></span></h2>
     <p class="final-sub">here's to you, always.</p>
     <div class="teaser"><span class="teaser-k">psst…</span><p>this is only the first surprise of the day.<br>the best ones are still on their way <span>♡</span></p></div>
     <button class="again" id="again">celebrate again ✦</button>
